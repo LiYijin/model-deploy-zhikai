@@ -1,0 +1,28 @@
+backend: "tensorrt"
+
+max_batch_size: 16
+dynamic_batching {}
+
+input [
+    {
+        name: "input"
+        data_type: TYPE_FP32
+        dims: [ 3, 640, 640 ]
+    }
+]
+output [
+    {
+        name: "output"
+        data_type: TYPE_FP32
+        dims: [ 25200, 85 ]
+    }
+]
+
+version_policy: { all: {} }
+
+instance_group [
+    {
+        count: 1
+        kind: KIND_MODEL
+    }
+]
